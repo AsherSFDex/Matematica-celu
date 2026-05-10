@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matemáticas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#000000,#111111,#1a1a1a);
+  overflow-x:hidden;
+  color:#fff;
+}
+  
+  .main-content{
+  opacity:0;
+  visibility:hidden;
+  transition:2s;
+}
+
+.main-content.show{
+  opacity:1;
+  visibility:visible;
+}
+  
+  /* Pantalla matemática */
+
+.math-lock{
+  position:fixed;
+  inset:0;
+  background:
+  linear-gradient(135deg,#050505,#111,#1b1b1b);
+  z-index:99999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+  
+  @keyframes aparecer{
+  from{
+    opacity:0;
+    transform:scale(0.7);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* Pantalla transición bonita */
+
+.fake-transition{
+  position:fixed;
+  inset:0;
+  background:white;
+  z-index:999998;
+  opacity:0;
+  pointer-events:none;
+  transition:2s;
+}
+
+.fake-transition.show{
+  opacity:1;
+}
+
+.math-box{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(14px);
+  border-radius:30px;
+  padding:40px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,255,255,0.08);
+}
+
+.math-box h2{
+  font-size:2.2rem;
+  margin-bottom:15px;
+  color:white;
+}
+
+.math-text{
+  color:#d8d8d8;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+
+.equations{
+  color:#ffffff;
+  opacity:0.7;
+  line-height:2;
+  margin-bottom:25px;
+  font-size:1.1rem;
+}
+
+.math-box input{
+  width:100%;
+  padding:15px;
+  border:none;
+  outline:none;
+  border-radius:15px;
+  background:#0f0f0f;
+  color:white;
+  font-size:1rem;
+  margin-bottom:20px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+
+.math-box button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:15px;
+  background:white;
+  color:black;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.math-box button:hover{
+  transform:scale(1.03);
+  background:#d9d9d9;
+}
+
+#error{
+  margin-top:15px;
+  color:#ff8d8d;
+  font-size:0.95rem;
+}
+
+    /* Fondo animado */
+
+    .background{
+  position:fixed;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  overflow:hidden;
+  z-index:-2;
+  background:
+  radial-gradient(circle at top,#2b2b2b 0%,#111 40%,#000 100%);
+}
+
+    .circle{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  animation:float 20s linear infinite;
+  bottom:-150px;
+}
+
+    @keyframes float{
+      from{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+      }
+      to{
+        transform:translateY(-120vh) rotate(720deg);
+        opacity:0;
+      }
+    }
+
+    /* Corazones */
+
+    .heart{
+      position:fixed;
+      color:#fff;
+      font-size:20px;
+      animation:fall linear forwards;
+      pointer-events:none;
+      z-index:999;
+      text-shadow:0 0 15px rgba(255,255,255,0.9);
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    /* Hero */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:30px;
+      position:relative;
+    }
+
+    .hero h1{
+      font-size:7rem;
+      font-family:'Great Vibes',cursive;
+      text-shadow:0 0 25px rgba(255,255,255,0.8);
+      animation:glow 3s infinite alternate;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 15px #fff;
+      }
+      to{
+        text-shadow:0 0 35px #fff,0 0 60px #ff9ecb;
+      }
+    }
+
+    .hero p{
+      max-width:850px;
+      margin-top:20px;
+      font-size:1.3rem;
+      line-height:1.9;
+      color:#fff;
+    }
+
+    .btn{
+  margin-top:40px;
+  padding:16px 40px;
+  border:none;
+  border-radius:50px;
+  background:#ffffff;
+  color:#000;
+  font-size:1rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 10px 30px rgba(255,255,255,0.08);
+}
+
+    .btn:hover{
+  transform:translateY(-5px) scale(1.05);
+  background:#d9d9d9;
+}
+
+    /* Secciones */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:3rem;
+      margin-bottom:60px;
+      font-family:'Great Vibes',cursive;
+      color:#fff;
+      text-shadow:0 0 15px rgba(255,255,255,0.5);
+    }
+
+    /* Tarjetas */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(15px);
+      border-radius:25px;
+      padding:35px;
+      transition:0.5s;
+      box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .card:hover{
+      transform:translateY(-12px) scale(1.02);
+      background:rgba(255,255,255,0.18);
+    }
+
+    .card h3{
+      font-size:1.5rem;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#fff;
+    }
+
+    /* Línea de tiempo */
+
+    .timeline{
+      position:relative;
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .timeline::after{
+      content:'';
+      position:absolute;
+      width:6px;
+      background:#fff;
+      top:0;
+      bottom:0;
+      left:50%;
+      margin-left:-3px;
+      border-radius:10px;
+    }
+
+    .container{
+      padding:20px 50px;
+      position:relative;
+      width:50%;
+    }
+
+    .container.left{
+      left:0;
+    }
+
+    .container.right{
+      left:50%;
+    }
+
+    .content{
+      padding:25px;
+      background:rgba(255,255,255,0.15);
+      border-radius:20px;
+      backdrop-filter:blur(12px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* Carta */
+
+    .letter{
+      background:rgba(255,255,255,0.14);
+      padding:50px;
+      border-radius:30px;
+      line-height:2;
+      font-size:1.1rem;
+      backdrop-filter:blur(15px);
+      box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    .letter span{
+      font-family:'Great Vibes',cursive;
+      font-size:3rem;
+      display:block;
+      margin-top:25px;
+      color:#fff;
+    }
+  
+    /* Footer */
+
+    footer{
+      text-align:center;
+      padding:40px;
+      font-size:1rem;
+      color:#fff;
+    }
+
+    /* Animaciones de aparición */
+
+    .reveal{
+      opacity:0;
+      transform:translateY(60px);
+      transition:1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px){
+
+      .hero h1{
+        font-size:4.5rem;
+      }
+
+      .timeline::after{
+        left:31px;
+      }
+
+      .container{
+        width:100%;
+        padding-left:70px;
+        padding-right:25px;
+      }
+
+      .container.right{
+        left:0;
+      }
+
+    }
+
+  /* ========================= */
+/* OPTIMIZACIÓN PARA CELULAR */
+/* ========================= */
+
+html,body{
+  width:100%;
+  overflow-x:hidden;
+}
+
+/* HERO */
+
+@media(max-width:768px){
+
+  .hero{
+    padding:40px 20px;
+    min-height:90vh;
+  }
+
+  .hero h1{
+    font-size:4rem;
+    line-height:1.1;
+  }
+
+  .hero p{
+    font-size:1rem;
+    line-height:1.8;
+    margin-top:15px;
+  }
+
+  .btn{
+    width:100%;
+    max-width:320px;
+    padding:15px;
+    font-size:1rem;
+  }
+
+  section{
+    padding:70px 20px;
+  }
+
+  .title{
+    font-size:2.5rem;
+    margin-bottom:40px;
+  }
+
+  /* TARJETAS */
+
+  .cards{
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+
+  .card{
+    padding:25px;
+  }
+
+  .card h3{
+    font-size:1.3rem;
+  }
+
+  .card p{
+    font-size:0.95rem;
+  }
+
+  /* TIMELINE */
+
+  .timeline::after{
+    left:18px;
+  }
+
+  .container{
+    width:100%;
+    padding-left:55px;
+    padding-right:10px;
+    margin-bottom:30px;
+  }
+
+  .container.left,
+  .container.right{
+    left:0;
+  }
+
+  .content{
+    padding:20px;
+  }
+
+  .content h3{
+    font-size:1.2rem;
+  }
+
+  .content p{
+    font-size:0.95rem;
+    line-height:1.7;
+  }
+
+  /* CARTA */
+
+  .letter{
+    padding:25px;
+    font-size:1rem;
+    line-height:1.9;
+  }
+
+  .letter span{
+    font-size:2.2rem;
+  }
+
+  footer{
+    font-size:0.9rem;
+    padding:30px 20px;
+  }
+
+  /* PANTALLA MATEMÁTICA */
+
+  .math-box{
+    padding:30px 20px;
+    border-radius:25px;
+  }
+
+  .math-box h2{
+    font-size:1.8rem;
+  }
+
+  .math-text{
+    font-size:0.95rem;
+  }
+
+  .equations{
+    font-size:1rem;
+  }
+
+  .math-box input{
+    padding:14px;
+    font-size:1rem;
+  }
+
+  .math-box button{
+    padding:14px;
+    font-size:1rem;
+  }
+
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media(max-width:480px){
+
+  .hero h1{
+    font-size:3.2rem;
+  }
+
+  .title{
+    font-size:2rem;
+  }
+
+  .letter span{
+    font-size:1.9rem;
+  }
+
+}
+  </style>
+</head>
+<body>
+
+<!-- Pantalla falsa de matemáticas -->
+
+<div class="math-lock" id="mathLock">
+
+  <div class="math-box">
+
+    <h2>MathHelper Pro</h2>
+    
+    <p class="math-text">
+      Acceso restringido para resolver ejercicios matemáticos.
+      Ingresa el código entregado por el estudiante.
+    </p>
+
+    <div class="equations">
+
+      (12 × 12) - 1 = ? <br><br>
+
+      Código = resultado
+
+    </div>
+
+    <input type="password" id="codigo" placeholder="Ingresa el código">
+
+    <button onclick="verificarCodigo()">
+      Entrar al sistema
+    </button>
+
+    <p id="error"></p>
+
+  </div>
+
+</div>
+
+<!-- Transición -->
+
+<div class="fake-transition" id="fakeTransition"></div>
+  
+  <div class="main-content" id="mainContent">
+  
+  <div class="background" id="background"></div>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1>Feliz Día Mamá 💖</h1>
+
+    <p>
+      Gracias por cada abrazo, cada consejo, cada desvelo y cada momento.
+      Esta página fue hecha especialmente para ti, porque eres una persona
+      increíble y mereces algo único, hermoso y lleno de amor.
+    </p>
+
+   
+
+  </section>
+
+  <!-- CUALIDADES -->
+
+  <section>
+
+    <h2 class="title reveal">Todo lo que admiro de ti 🌷</h2>
+
+    <div class="cards">
+
+      <div class="card reveal">
+        <h3>💗 Tu amor</h3>
+        <p>
+          Siempre has estado ahí incluso en los días más difíciles.
+          Tu amor es el lugar más seguro del mundo.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>🌸 Tu fuerza</h3>
+        <p>
+          Admiro todo lo que haces día a día.
+          Eres una mujer fuerte, valiente y admirable.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>✨ Tus consejos</h3>
+        <p>
+          Tus palabras siempre me ayudan y me enseñan a seguir adelante.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>🌹 Tu corazón</h3>
+        <p>
+          Tienes uno de los corazones más bonitos y nobles que existen.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LÍNEA DE TIEMPO -->
+
+  <section>
+
+    <h2 class="title reveal">Nuestros recuerdos 📸</h2>
+
+    <div class="timeline">
+
+      <div class="container left reveal">
+        <div class="content">
+          <h3>👶 Mi infancia</h3>
+          <p>
+            Mamá, muchas gracias por darme la vida, me enseñaste cosas que nadie más me puede enseñar, cosas que aprendí con todo tu cariño y amor. Te agradezco por cuidarme desde pequeño hasta ahora.
+          </p>
+        </div>
+      </div>
+
+      <div class="container right reveal">
+        <div class="content">
+          <h3>🏡 Cada momento</h3>
+          <p>
+            Desde las risas hasta los momentos difíciles, siempre estuviste ahí.
+          </p>
+        </div>
+      </div>
+
+      <div class="container left reveal">
+        <div class="content">
+          <h3>💞 Tus abrazos</h3>
+          <p>
+            Tus abrazos siempre han sido mi lugar favorito.
+          </p>
+        </div>
+      </div>
+
+      <div class="container right reveal">
+        <div class="content">
+          <h3>🌟 Hoy</h3>
+          <p>
+            Hoy solo quiero agradecerte por todo lo que haces por mí.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CARTA -->
+
+  <section>
+
+    <h2 class="title reveal">Una carta para ti, mamá 💌</h2>
+
+    <div class="letter reveal">
+
+      Mamá, gracias por ser mi apoyo, mi guía y mi inspiración.
+      Gracias por cada sacrificio que hiciste sin esperar nada a cambio,
+      por cada sonrisa que me regalaste y por enseñarme a ser mejor persona cada día.
+
+      <br><br>
+
+      Puede que no siempre encuentre las palabras perfectas,
+      pero quiero que sepas que te amo muchísimo y que valoro todo lo que haces.
+
+      <br><br>
+
+      Espero que este pequeño detalle pueda sacarte una sonrisa,
+      porque te mereces el universo entero.
+
+      <span>Con mucho amor 💖</span>
+
+    </div>
+
+  </section>
+
+  <center><button class="btn" onclick="window.location.href='sorpresa.html'">
+  Presiona para ir a otro mundo ✨
+</button></center>
+  
+  <footer>
+    Hecho con amor para la mejor mamá del mundo 🌹
+  </footer>
+
+    </div>
+    
+  <script>
+
+    // Círculos del fondo
+
+    const background = document.getElementById('background');
+
+    for(let i = 0; i < 25; i++){
+
+      const circle = document.createElement('div');
+      circle.classList.add('circle');
+
+      const size = Math.random() * 120 + 40;
+
+      circle.style.width = size + 'px';
+      circle.style.height = size + 'px';
+      circle.style.left = Math.random() * 100 + '%';
+      circle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      circle.style.animationDelay = Math.random() * 5 + 's';
+
+      background.appendChild(circle);
+
+    }
+
+    // Corazones cayendo
+
+    function crearCorazon(){
+
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      },6000);
+
+    }
+
+    setInterval(crearCorazon,300);
+
+    // Botón
+
+    function mostrarMensaje(){
+
+      alert('💖 Gracias mamá por todo lo que haces. Te amo muchísimo 💖');
+
+    }
+
+    // Reveal al hacer scroll
+
+    window.addEventListener('scroll',reveal);
+
+    function reveal(){
+
+      const reveals = document.querySelectorAll('.reveal');
+
+      for(let i = 0; i < reveals.length; i++){
+
+        const windowHeight = window.innerHeight;
+        const revealTop = reveals[i].getBoundingClientRect().top;
+        const revealPoint = 100;
+
+        if(revealTop < windowHeight - revealPoint){
+          reveals[i].classList.add('active');
+        }
+
+      }
+
+    }
+
+    reveal();
+
+  function verificarCodigo(){
+
+  const codigo = document.getElementById('codigo').value;
+  const pantalla = document.getElementById('mathLock');
+  const transicion = document.getElementById('fakeTransition');
+  const contenido = document.getElementById('mainContent');
+  const error = document.getElementById('error');
+
+  if(codigo === "143"){
+
+    // Ocultar pantalla matemática
+    pantalla.style.opacity = "0";
+
+    setTimeout(() => {
+      pantalla.style.display = "none";
+    },500);
+
+    // Pantalla blanca
+    setTimeout(() => {
+
+      transicion.classList.add('show');
+
+    },700);
+
+    // Mostrar página real
+    setTimeout(() => {
+
+      transicion.style.opacity = "0";
+
+      contenido.classList.add('show');
+
+    },5000);
+
+  }else{
+
+    error.innerHTML = "Código incorrecto. Verifica el ejercicio.";
+
+  }
+
+}
+  </script>
+
+</body>
+</html>

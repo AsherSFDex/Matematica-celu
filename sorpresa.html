@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa para Mamá 💖</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+  min-height:100vh;
+  background:
+  radial-gradient(circle at top,#2b2b2b 0%,#111111 40%,#000000 100%);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  color:white;
+}
+
+    .top-lace{
+  position:fixed;
+  top:-5px;
+  left:0;
+  width:100%;
+  line-height:0;
+  overflow:hidden;
+  z-index:999;
+  pointer-events:none;
+}
+
+.top-lace{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  overflow:hidden;
+  line-height:0;
+  z-index:2;
+}
+
+.top-lace img{
+  width:100%;
+  display:block;
+  margin-top:-95px;
+}
+  
+    .stars{
+      position:fixed;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:-1;
+    }
+
+    .star{
+      position:absolute;
+      width:3px;
+      height:3px;
+      background:white;
+      border-radius:50%;
+      animation:blink 2s infinite alternate;
+    }
+
+    @keyframes blink{
+      from{
+        opacity:0.3;
+      }
+      to{
+        opacity:1;
+        transform:scale(1.8);
+      }
+    }
+
+    .container{
+  padding:40px 10% 60px;
+  text-align:center;
+}
+    h1{
+  font-family:'UnifrakturCook',cursive;
+  font-size:3.7rem;
+  font-weight:700;
+  margin-bottom:25px;
+  color:white;
+  text-shadow:
+0 0 10px rgba(255,255,255,0.8),
+0 0 25px rgba(255,255,255,0.3);
+      
+}
+
+
+    .subtitle{
+      font-size:1.2rem;
+      max-width:800px;
+      margin:auto;
+      line-height:1.8;
+    }
+  
+  .like-text{
+  color:#ffd700;
+  font-size:1.2rem;
+  font-weight:900;
+  margin-bottom:10px;
+
+  text-shadow:
+  -1px -1px 0 white,
+   1px -1px 0 white,
+  -1px  1px 0 white,
+   1px  1px 0 white,
+   0 0 10px rgba(255,255,255,0.5);
+}
+
+    .gallery{
+      margin-top:60px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .photo{
+  height:300px;
+  border-radius:25px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 10px 35px rgba(0,0,0,0.7);
+  transition:0.5s;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+}
+
+    .photo:hover{
+      transform:scale(1.04) rotate(1deg);
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+  
+  .like-heart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  font-size:5rem;
+  opacity:0;
+  pointer-events:none;
+  text-shadow:
+  0 0 20px rgba(255,255,255,0.9),
+  0 0 40px rgba(255,255,255,0.6);
+}
+
+.like-heart.show{
+  animation:heartLike 1s ease forwards;
+}
+
+@keyframes heartLike{
+
+  0%{
+    transform:translate(-50%,-50%) scale(0);
+    opacity:0;
+  }
+
+  40%{
+    transform:translate(-50%,-50%) scale(1.3);
+    opacity:1;
+  }
+
+  70%{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+  }
+
+  100%{
+    transform:translate(-50%,-50%) scale(1.8);
+    opacity:0;
+  }
+
+}
+
+    .message-box{
+  margin-top:80px;
+  padding:50px;
+  border-radius:30px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 40px rgba(0,0,0,0.7);
+  line-height:2;
+  font-size:1.1rem;
+}
+
+    .magic-btn{
+  margin-top:40px;
+  padding:18px 40px;
+  border:none;
+  border-radius:50px;
+  background:white;
+  color:black;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 0 20px rgba(255,255,255,0.15);
+}
+
+.magic-btn:hover{
+  transform:scale(1.08);
+  background:#d9d9d9;
+}
+
+    .hidden-message{
+      margin-top:40px;
+      font-size:1.5rem;
+      opacity:0;
+      transition:1s;
+      font-family:'Great Vibes',cursive;
+    }
+
+    .hidden-message.show{
+      opacity:1;
+      transform:scale(1.1);
+    }
+
+    .back{
+      display:inline-block;
+      margin-top:50px;
+      text-decoration:none;
+      color:white;
+      border:2px solid white;
+      padding:14px 30px;
+      border-radius:50px;
+      transition:0.4s;
+    }
+
+    .back:hover{
+      background:white;
+      color:#ff4f8f;
+    }
+
+    @media(max-width:768px){
+
+  body{
+    overflow-x:hidden;
+  }
+
+  .container{
+    padding:25px 18px 50px;
+  }
+
+  h1{
+    font-size:2.3rem;
+    line-height:1.2;
+    margin-bottom:18px;
+  }
+
+  .subtitle{
+    font-size:1rem;
+    line-height:1.7;
+  }
+
+  .like-text{
+    font-size:1.05rem;
+    line-height:1.5;
+    margin-bottom:20px;
+  }
+
+  .gallery{
+    grid-template-columns:1fr;
+    gap:22px;
+    margin-top:35px;
+  }
+
+  .photo{
+    width:100%;
+    height:260px;
+    border-radius:22px;
+  }
+
+  .photo img{
+    object-fit:cover;
+  }
+
+  .photo-text{
+    font-size:0.95rem;
+    line-height:1.7;
+    margin-top:-8px;
+    margin-bottom:5px;
+    padding:0 5px;
+  }
+
+  .like-heart{
+    font-size:4rem;
+  }
+
+  .message-box{
+    margin-top:50px;
+    padding:30px 20px;
+    border-radius:25px;
+    font-size:0.98rem;
+    line-height:1.9;
+  }
+
+  .magic-btn{
+    width:100%;
+    padding:16px;
+    font-size:1rem;
+    margin-top:30px;
+  }
+
+  .hidden-message{
+    font-size:1.2rem;
+    line-height:1.5;
+    padding:0 10px;
+  }
+
+  .back{
+    width:100%;
+    text-align:center;
+    padding:16px;
+    font-size:1rem;
+    margin-top:35px;
+  }
+
+  .star{
+    width:2px;
+    height:2px;
+  }
+
+}
+
+  </style>
+</head>
+<body>
+<div class="top-lace">
+  <img src="encaje.png" alt="">
+</div>
+  <div class="stars" id="stars"></div>
+
+  <div class="container">
+    <br><br><br>
+    <h1>✦ Un pequeño universo para ti ✦</h1>
+    
+    <p class="subtitle">
+      Porque una sola página no alcanza para agradecerte todo lo que haces.
+      Aquí guardé más cariño, recuerdos y detalles especiales para ti.
+    </p>
+
+    
+    
+    <div class="gallery">
+      
+      <p class="like-text">
+  Dale click a la foto que más te guste, mami ❤
+</p>
+      
+      <div class="photo" onclick="likePhoto(this)">
+  <img src="mama.jpg" alt="">
+  <div class="like-heart">❤</div>
+</div>
+      
+      <p><font>Nunca olvides que en mis ojos eres la mujer más bella 💗</font></p>
+      
+      <div class="photo" onclick="likePhoto(this)">
+  <img src="mami.jpg" alt="">
+  <div class="like-heart">❤</div>
+</div>
+
+   <p><font>A pesar de tantos problemas, sigues siendo tú misma ✨</font></p>   
+      
+      <div class="photo" onclick="likePhoto(this)">
+  <img src="pequeño.jpg" alt="">
+  <div class="like-heart">❤</div>
+</div>
+      
+      <p><font>Desde pequeño me tienes demasiado cariño, así como el cariño que te tengo yo ❤️</font></p>   
+      
+      
+       <div class="photo" onclick="likePhoto(this)">
+  <img src="3.jpg" alt="">
+  <div class="like-heart">❤</div>
+</div>
+     
+      <p><font>Un recuerdito para nosotros 💜</font></p>   
+      
+      
+    </div>
+
+    <div class="message-box">
+
+      Mamá, gracias por iluminar mi vida incluso en los momentos más oscuros.
+      Gracias por enseñarme a seguir adelante y nunca dejarme solo.
+
+      <br><br>
+
+      Eres una de las personas más importantes de mi vida y siempre voy a valorar
+      todo lo que haces por mí.
+
+      <br><br>
+
+      Ojalá esta página pueda hacerte sonreír aunque sea un poquito 💖
+
+      <br>
+
+      <button class="magic-btn" onclick="mostrarSorpresa()">
+        Ver sorpresa ✨
+      </button>
+
+      <div class="hidden-message" id="mensaje">
+        Eres la mejor mamá del universo 🌷💖
+      </div>
+
+    </div>
+
+    <a href="index.html" class="back">Volver al inicio 💕</a>
+
+  </div>
+
+  <script>
+
+    const stars = document.getElementById('stars');
+
+    for(let i = 0; i < 120; i++){
+
+      const star = document.createElement('div');
+      star.classList.add('star');
+
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDuration = (Math.random() * 3 + 1) + 's';
+
+      stars.appendChild(star);
+
+    }
+
+    function mostrarSorpresa(){
+
+      const mensaje = document.getElementById('mensaje');
+      mensaje.classList.add('show');
+
+      for(let i = 0; i < 30; i++){
+
+        const heart = document.createElement('div');
+
+        heart.innerHTML = '💖';
+        heart.style.position = 'fixed';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.top = '100vh';
+        heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+        heart.style.animation = 'subir 4s linear forwards';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        },4000);
+
+      }
+
+    }
+
+    function likePhoto(photo){
+
+  const heart = photo.querySelector('.like-heart');
+
+  heart.classList.remove('show');
+
+  void heart.offsetWidth;
+
+  heart.classList.add('show');
+
+}  
+      
+    const style = document.createElement('style');
+
+    style.innerHTML = `
+      @keyframes subir{
+        to{
+          transform:translateY(-120vh) rotate(720deg);
+          opacity:0;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+
+  </script>
+
+</body>
+</html>
